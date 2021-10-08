@@ -4,13 +4,13 @@ First we have a diagram - the numbers in (brackets) relate to the footnotes unde
 
 ![AVD Resources and Relationships](https://github.com/PeterSmallbone/AVD/blob/main/AVD%20Resources%20and%20Relationships.png)
 
-(1) An application group that contains a published desktop cannot contain any other published resources and is called a desktop application group<br>
-(2) In addition, application groups assigned to the same host pool must be members of the same workspace<br>
-(3) A user account can be assigned to an application group either directly or via an Azure AD group; it's possible to assign no users to an application group but then it cannot service any<br>
-(4) It's possible to have an empty workspace but it cannot service users<br>
-(5) It's possible to have an empty host pool but it cannot service users<br>
-(6) It's possible for a host pool not to have any application groups assigned to it but it cannot service users<br>
-(7) The domain can be either Active Directory Domain Services or _Azure_ Active Directory Domain Services<br>
+(1) An application group that contains a published desktop cannot contain any other published resources and is called a desktop application group.<br>
+(2) In addition, application groups assigned to the same host pool must be members of the same workspace.<br>
+(3) A user account can be assigned to an application group either directly or via an Azure AD group; it's possible to assign no users to an application group but then it cannot service any.<br>
+(4) It's possible to have an empty workspace but it cannot service users.<br>
+(5) It's possible to have an empty host pool but it cannot service users.<br>
+(6) It's possible for a host pool not to have any application groups assigned to it but it cannot service users.<br>
+(7) A session host must be a member of an AAD ([Azure Active Directory](https://docs.microsoft.com/en-gb/azure/active-directory/fundamentals/active-directory-whatis)) domain, an AAD DS ([Azure Active Directory Domain Services](https://docs.microsoft.com/en-gb/azure/active-directory-domain-services/)) domain, or an AD DS ([Active Directory Domain Services](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services)) domain. Whichever domain technology is used, the users and groups assigned to application groups will always be members of an Azure Active Directory domain. If a session host is joined to an AD DS domain, the domain can be synchronized with AAD using [Azure AD Connect](https://docs.microsoft.com/en-us/azure/active-directory/hybrid/whatis-azure-ad-connect) to reduce user and administrative overheads, for example by synchronizing group membership. AAD is [automatically synchronized](https://docs.microsoft.com/en-us/azure/active-directory-domain-services/synchronization) with AAD DS, one way from AAD to AAD DS only.<br><br>
 
 If you prefer a table, here we are - the footnote references are the same as above:
 
@@ -20,8 +20,9 @@ If you prefer a table, here we are - the footnote references are the same as abo
 | Published application | A Windows application running on AVD session host(s) and delivered to users over the network | Member of one and only one application group
 | Application group | A logical grouping of published applications or a published desktop | •	Contains a published desktop (1) or one or more published applications<br>•	Assigned to one and only one host pool (2)<br>•	Member of one and only one workspace (2)<br>•	One or more Azure AD user accounts and/or groups are assigned to it (3) |
 | Azure AD user account/group | Identifies the users who are permitted to launch published desktops and/or applications | •	Member of one and only one Azure Active Directory<br>•	Assigned to one or more application groups (3) |
-| Azure Active Directory | Identity provider of the Azure AD user accounts/groups; these are synced with equivalent accounts in (Azure) Active Directory Domain Services | •	Contains one or more Azure AD user accounts/groups<br>•	Syncs with (Azure) Active Directory Domain Services
-| (Azure) Active Directory Domain Services (7) | Identity provider of the user accounts that log onto the session hosts; these are synced with equivalent accounts in Azure Active Directory | Syncs with Azure Active Directory
+| Azure Active Directory (7) | Identity provider of the Azure AD user accounts/groups | •	Contains one or more Azure AD user accounts/groups<br>•	May be synchronized with Azure Active Directory Domain Services or Active Directory Domain Services |
+| Azure Active Directory Domain Services (7) | Potential provider of the user accounts that log onto the session hosts | Synchronized with Azure Active Directory |
+| Active Directory Domain Services (7) | Potential provider of the user accounts that log onto the session hosts | May be synchronized with Azure Active Directory |
 | Workspace | A logical grouping of application groups | Contains one or more application groups (4) |
 | Host pool | A group of identical session hosts that serve a common purpose | •	Contains one or more session hosts (5)<br>•	One or more application groups are assigned to it (6) |
 | Session host | A virtual machine that hosts published desktops and/or applications | Member of one and only one host pool |
