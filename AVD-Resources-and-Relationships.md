@@ -16,7 +16,7 @@ First we have a diagram - the numbers in (brackets) relate to the footnotes unde
 
 (7 cont.) Finally AVD session hosts can, instead, be members of an **AAD DS** ([**Azure** Active Directory Domain Services](https://docs.microsoft.com/en-gb/azure/active-directory-domain-services/)) domain and in this situation the AVD published applications and desktop sessions will be launched and run (but not assigned) using **AAD DS** accounts. **AAD** is [automatically synchronized](https://docs.microsoft.com/en-us/azure/active-directory-domain-services/synchronization) with **AAD DS**, one way from **AAD** to **AAD DS** only.<br><br>
 
-If you prefer a table, here we are - the footnote references are the same as above:
+If you prefer a table, here we are - the numbers in (brackets) also refer to the footnotes above:
 
 | Resource | Purpose | Logical Relationships |
 | :-- | :-- | :-- |
