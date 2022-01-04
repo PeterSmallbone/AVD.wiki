@@ -1,3 +1,5 @@
+# Update 2022-01-04: This page has now been rolled into [Microsoft's official AVD documentation](https://docs.microsoft.com/en-us/azure/architecture/example-scenario/wvd/windows-virtual-desktop#relationships-between-key-logical-components).
+
 AVD has lots of its own resource types such as host pools and workspaces and the logical relationships between them vary. This page explains the main resource types that you might come across and how each relates to the others.
 
 First we have a diagram - the numbers in (brackets) relate to the footnotes underneath:
